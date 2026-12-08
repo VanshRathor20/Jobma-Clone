@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect, useState } from 'react';
+import React, { useMemo, useEffect, useState, useContext } from 'react';
 import {
   View,
   StyleSheet,
@@ -9,11 +9,11 @@ import {
   Pressable,
   ActivityIndicator,
 } from 'react-native';
-// import AudioPlayer from '../components/AudioPlayer/AudioPlayer';
 import { UserIcon, ArrowPathIcon } from 'react-native-heroicons/outline';
 
 import Header from '../components/Header';
 import BottomContainer from '../components/BottomContainer';
+import AudioPlayer from '../components/AudioPlayer';
 
 import { useTheme } from '../context/ThemeContext';
 import { Colors, DarkColors } from '../theme/colors';
@@ -29,8 +29,10 @@ import {
 import Sound from 'react-native-nitro-sound';
 import { FONTS } from '../assets/fonts/DM_Sans';
 import Button from '../components/Button';
+import { SpeakerContextProvider } from '../context/SpeakerContext';
 
 const DeviceSetup = ({ navigation }) => {
+  const { pausePlayback } = useContext(SpeakerContextProvider);
   const { t } = useTranslation();
 
   const {
@@ -58,8 +60,8 @@ const DeviceSetup = ({ navigation }) => {
   const [isMicRecording, setIsMicRecording] = useState(false);
   const [micDuration, setMicDuration] = useState('00:00');
   const [retryButton, setRetryButton] = useState(false);
+  const [hasPlayedTestAudio, setHasPlayedTestAudio] = useState(false);
 
-  // const { heading, description } = dynamicHeading();
   const handleCameraRotation = () => {
     setBackCam(prev => !prev);
   };
@@ -68,7 +70,7 @@ const DeviceSetup = ({ navigation }) => {
 
   const theme = darkMode ? DarkColors : Colors;
 
-  const styles = useMemo(() => createStyles(theme), [darkMode]);
+  const styles = useMemo(() => createStyles(theme), [theme]);
 
   useEffect(() => {
     if (!hasPermission) requestPermission();
@@ -91,8 +93,6 @@ const DeviceSetup = ({ navigation }) => {
     );
   }
 
-  // Add microphone permission and recording functions
-
   // Start microphone check
   const handleStartMicCheck = async () => {
     if (isMicLoading || isMicRecording) return;
@@ -114,10 +114,8 @@ const DeviceSetup = ({ navigation }) => {
         setMicDuration(Sound.mmssss(Math.floor(e.currentPosition)).slice(0, 5));
       });
 
-      // 5. Start recording and wait for native operation
       await Sound.startRecorder();
 
-      // 6. Update states after successful recording start
       setCameraStatus('completed');
       setMicrophoneStatus('running');
       setIsMicRecording(true);
@@ -125,12 +123,10 @@ const DeviceSetup = ({ navigation }) => {
       setSelectedVisibility(null);
       setRetryButton(false);
 
-      // 7. Navigate to microphone screen
       setCurrentStep('microphone');
     } catch (error) {
       console.log('Microphone start error:', error);
 
-      // Remove listener if recording failed
       Sound.removeRecordBackListener();
 
       setMicrophoneStatus('pending');
@@ -147,41 +143,55 @@ const DeviceSetup = ({ navigation }) => {
     if (option === 'yes') {
       setRetryButton(false);
 
-      // Stop the current recording
-      await handleStopMicCheck();
+      const stopped = await handleStopMicCheck();
+      if (stopped) {
+        setSpeakerStatus('running');
+        setCurrentStep('speaker');
+        setSelectedVisibility(null);
+        setHasPlayedTestAudio(false);
+      }
     } else {
-      // User wants to retry microphone test
       setRetryButton(true);
     }
   };
 
-  // Stop microphone recording
   const handleStopMicCheck = async () => {
-    if (isMicLoading || !isMicRecording) return;
+    if (isMicLoading || !isMicRecording) return false;
 
     setIsMicLoading(true);
 
     try {
-      // Stop recording and wait for native operation
       const recordedPath = await Sound.stopRecorder();
 
       console.log('Microphone recording stopped:', recordedPath);
 
-      // Remove recording progress listener
       Sound.removeRecordBackListener();
 
-      // Update states after successful stop
       setIsMicRecording(false);
       setMicrophoneStatus('completed');
 
       setMicDuration('00:00');
+      return true;
     } catch (error) {
-      console.log('Stop microphone error:', error);
+      console.error('Stop microphone error:', error);
+      return false;
     } finally {
-      // Ensure listener is removed even if stopping fails
       Sound.removeRecordBackListener();
 
       setIsMicLoading(false);
+    }
+  };
+
+  const handleSpeakerConfirmation = async option => {
+    setSelectedVisibility(option);
+
+    if (option === 'yes') {
+      setSpeakerStatus('completed');
+      setRetryButton(false);
+    } else {
+      setRetryButton(true);
+      // Pause through the shared provider so the screen and player stay in sync.
+      await pausePlayback();
     }
   };
 
@@ -216,7 +226,8 @@ const DeviceSetup = ({ navigation }) => {
     }
   };
   const audioPath =
-    'https://www.epidemicsound.com/music/tracks/22499eef-648b-4c2b-80a2-56a6e92acb5b/';
+    'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+
   const { heading, description } = dynamicHeading();
 
   const checks = [
@@ -274,7 +285,7 @@ const DeviceSetup = ({ navigation }) => {
               {description}
             </Text>
           </View>
-          {/* Camera Preview */}
+          {/* Camera, microphone, speaker Preview */}
           {currentStep == 'camera' ? (
             <View style={styles.cameraContainer}>
               <Camera style={{ flex: 1 }} isActive={isActive} device={device} />
@@ -300,7 +311,7 @@ const DeviceSetup = ({ navigation }) => {
               <Text style={styles.cameraLabel}>{t('cameraPreview')}</Text>
             </View> */}
             </View>
-          ) : (
+          ) : currentStep === 'microphone' ? (
             <View
               style={{
                 height: 190,
@@ -323,7 +334,15 @@ const DeviceSetup = ({ navigation }) => {
                 mic access ho gaya
               </Text>
             </View>
-          )}
+          ) : currentStep === 'speaker' ? (
+            <AudioPlayer
+              // key={speakerPlaybackAttempt}
+              audioPath={audioPath}
+              theme={theme}
+              // onPlaybackComplete={() => setHasPlayedTestAudio(true)}
+            />
+          ) : null}
+
           {/* device confirmation yea or no  */}
           {currentStep === 'camera' && (
             <View style={{ marginTop: 20 }}>
@@ -371,6 +390,8 @@ const DeviceSetup = ({ navigation }) => {
                         backgroundColor: theme.greenLight,
                         borderColor: theme.green,
                       },
+                      option === 'yes' &&
+                        !hasPlayedTestAudio && { opacity: 0.5 },
                     ]}
                   >
                     <View
@@ -395,7 +416,6 @@ const DeviceSetup = ({ navigation }) => {
               </View>
             </View>
           )}
-          // Microphone confirmation
           {currentStep === 'microphone' && (
             <View style={{ marginTop: 20 }}>
               <Text style={{ fontFamily: FONTS.semiBold, color: theme.n800 }}>
@@ -456,11 +476,21 @@ const DeviceSetup = ({ navigation }) => {
               </View>
             </View>
           )}
-          // speaker confirmation
-          {/* {currentStep === 'speaker' && (
+          {currentStep === 'speaker' && (
             <View style={{ marginTop: 20 }}>
               <Text style={{ fontFamily: FONTS.semiBold, color: theme.n800 }}>
-                {t('micConfirmation')}
+                {t('speakerConfirmation')}
+              </Text>
+
+              <Text
+                style={{
+                  fontFamily: FONTS.regular,
+                  color: theme.n700,
+                  marginTop: 10,
+                  marginBottom: 14,
+                }}
+              >
+                {t('testAudioPrompt')}
               </Text>
 
               <View
@@ -474,8 +504,10 @@ const DeviceSetup = ({ navigation }) => {
                 {['yes', 'no'].map(option => (
                   <TouchableOpacity
                     key={option}
-                    disabled={isMicLoading}
-                    onPress={() => handleMicrophoneConfirmation(option)}
+                    disabled={
+                      isMicLoading || (option === 'yes' && !hasPlayedTestAudio)
+                    }
+                    onPress={() => handleSpeakerConfirmation(option)}
                     style={[
                       {
                         backgroundColor: theme.n300,
@@ -516,7 +548,7 @@ const DeviceSetup = ({ navigation }) => {
                 ))}
               </View>
             </View>
-          )} */}
+          )}
           {retryButton && (
             <Pressable
               onPress={async () => {
@@ -540,6 +572,8 @@ const DeviceSetup = ({ navigation }) => {
                   setMicDuration('00:00');
 
                   await handleStartMicCheck();
+                } else if (currentStep === 'speaker') {
+                  setHasPlayedTestAudio(false);
                 }
               }}
               // android_ripple={null}

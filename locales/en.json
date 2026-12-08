@@ -46,6 +46,7 @@
   "cameraConfirmation": "Can you see yourself clearly?",
   "micConfirmation": "Speak something. Can you see the microphone level moving?",
   "speakerConfirmation": "Did you hear the sound clearly?",
+  "testAudioPrompt": `Press "Play Test Audio" above first, then let us know.`,
 
   "passed": "Passed",
   "pending": "Pending",

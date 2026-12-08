@@ -14,6 +14,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import StackNavigation from './src/navigation/StackNavigation';
 import './i18n';
 import { ThemeProvider } from './src/context/ThemeContext';
+import SpeakerContext from './src/context/SpeakerContext';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
@@ -37,7 +38,9 @@ function AppContent() {
   return (
     <NavigationContainer>
       <View style={styles.container}>
-        <StackNavigation />
+        <SpeakerContext>
+          <StackNavigation />
+        </SpeakerContext>
       </View>
     </NavigationContainer>
   );
