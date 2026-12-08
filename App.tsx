@@ -5,7 +5,13 @@
  * @format
  */
 
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+  Text,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -14,21 +20,48 @@ import { NavigationContainer } from '@react-navigation/native';
 import StackNavigation from './src/navigation/StackNavigation';
 import './i18n';
 import { ThemeProvider } from './src/context/ThemeContext';
+import { useState } from 'react';
 import SpeakerContext from './src/context/SpeakerContext';
+import RnSpeedTestProvider, {
+  useRnSpeedTest,
+  RnSpeedTestConfig,
+} from 'rn-speed-test';
+
+const SomeComponent = () => {
+  const { networkSpeed, networkSpeedText } = useRnSpeedTest();
+  return (
+    <View>
+      <Text>{networkSpeed || 'calculating'}</Text>
+    </View>
+  );
+};
+
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+  const [error, setError] = useState('');
+
+  const config: RnSpeedTestConfig = {
+    token: 'YXNkZmFzZGxmbnNkYWZoYXNkZmhrYWxm',
+    timeout: 10000,
+    https: true,
+    urlCount: 5,
+    bufferSize: 8,
+    unit: 'MBps',
+  };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={isDarkMode ? '#000000' : '#FFFFFF'}
-        translucent={false}
-      />
-      <ThemeProvider>
-        <AppContent />
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <RnSpeedTestProvider initialConfig={config} onError={setError}>
+      <SafeAreaProvider>
+        <StatusBar
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          backgroundColor={isDarkMode ? '#000000' : '#FFFFFF'}
+          translucent={false}
+        />
+        <ThemeProvider>
+          <AppContent />
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </RnSpeedTestProvider>
   );
 }
 

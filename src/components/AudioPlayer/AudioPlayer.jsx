@@ -1,11 +1,11 @@
-import React, { useContext, useEffect, useRef } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 
 import { PauseIcon, PlayIcon } from 'react-native-heroicons/solid';
 import styles from './AudioPlayer.styles';
 import { SpeakerContextProvider } from '../../context/SpeakerContext';
 
-const AudioPlayer = ({ audioPath, theme }) => {
+const AudioPlayer = ({ audioPath, theme, onPlaybackStart }) => {
   const {
     isPlaying,
     isPaused,
@@ -16,7 +16,7 @@ const AudioPlayer = ({ audioPath, theme }) => {
   } = useContext(SpeakerContextProvider);
 
   const handlePlaybackToggle = () => {
-    togglePlayback(audioPath);
+    togglePlayback(audioPath, onPlaybackStart);
   };
 
   useEffect(() => {

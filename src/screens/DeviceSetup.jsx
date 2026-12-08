@@ -30,7 +30,7 @@ import Sound from 'react-native-nitro-sound';
 import { FONTS } from '../assets/fonts/DM_Sans';
 import Button from '../components/Button';
 import { SpeakerContextProvider } from '../context/SpeakerContext';
-
+import { useRnSpeedTest } from 'rn-speed-test';
 const DeviceSetup = ({ navigation }) => {
   const { pausePlayback } = useContext(SpeakerContextProvider);
   const { t } = useTranslation();
@@ -61,6 +61,9 @@ const DeviceSetup = ({ navigation }) => {
   const [micDuration, setMicDuration] = useState('00:00');
   const [retryButton, setRetryButton] = useState(false);
   const [hasPlayedTestAudio, setHasPlayedTestAudio] = useState(false);
+  const { networkSpeed, networkSpeedText } = useRnSpeedTest({});
+
+  // console.log('Network Speed:', networkSpeed);
 
   const handleCameraRotation = () => {
     setBackCam(prev => !prev);
@@ -187,6 +190,8 @@ const DeviceSetup = ({ navigation }) => {
 
     if (option === 'yes') {
       setSpeakerStatus('completed');
+      setNetworkStatus('running');
+      setCurrentStep('network');
       setRetryButton(false);
     } else {
       setRetryButton(true);
@@ -285,7 +290,7 @@ const DeviceSetup = ({ navigation }) => {
               {description}
             </Text>
           </View>
-          {/* Camera, microphone, speaker Preview */}
+          {/* Camera, microphone, speaker, network Preview */}
           {currentStep == 'camera' ? (
             <View style={styles.cameraContainer}>
               <Camera style={{ flex: 1 }} isActive={isActive} device={device} />
@@ -339,8 +344,37 @@ const DeviceSetup = ({ navigation }) => {
               // key={speakerPlaybackAttempt}
               audioPath={audioPath}
               theme={theme}
-              // onPlaybackComplete={() => setHasPlayedTestAudio(true)}
+              onPlaybackStart={() => setHasPlayedTestAudio(true)}
             />
+          ) : currentStep === 'network' ? (
+            <View
+              style={{
+                height: 190,
+                backgroundColor: theme.n300,
+                borderRadius: 15,
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: theme.n500,
+              }}
+            >
+              <Text
+                style={{
+                  color: theme.n800,
+                  fontFamily: FONTS.semiBold,
+                  fontSize: 18,
+                  marginTop: 12,
+                }}
+              >
+                {networkSpeedText}
+              </Text>
+              <Text>Mbps</Text>
+              <Text>Download Speed</Text>
+              <Text>
+                <ActivityIndicator />
+                Running speed test, please wait...
+              </Text>
+            </View>
           ) : null}
 
           {/* device confirmation yea or no  */}

@@ -19,7 +19,7 @@ const SpeakerContext = ({ children }) => {
     });
 
   const togglePlayback = useCallback(
-    async audioPath => {
+    async (audioPath, onPlaybackStart) => {
       try {
         setPlaybackError('');
         setIsLoading(true);
@@ -32,6 +32,7 @@ const SpeakerContext = ({ children }) => {
           setIsPaused(false);
         } else if (audioPath) {
           await startPlayer(audioPath);
+          onPlaybackStart?.();
           setIsPaused(false);
         } else {
           throw new Error('An audio path is required to start playback.');
