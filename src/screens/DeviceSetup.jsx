@@ -28,9 +28,9 @@ import {
 // import { PermissionsAndroid, Platform } from 'react-native';
 import Sound from 'react-native-nitro-sound';
 import { FONTS } from '../assets/fonts/DM_Sans';
-import Button from '../components/Button';
 import { SpeakerContextProvider } from '../context/SpeakerContext';
-import { useRnSpeedTest } from 'rn-speed-test';
+import useConnectionSpeed from '../hooks/useConnectionSpeed';
+
 const DeviceSetup = ({ navigation }) => {
   const { pausePlayback } = useContext(SpeakerContextProvider);
   const { t } = useTranslation();
@@ -61,9 +61,9 @@ const DeviceSetup = ({ navigation }) => {
   const [micDuration, setMicDuration] = useState('00:00');
   const [retryButton, setRetryButton] = useState(false);
   const [hasPlayedTestAudio, setHasPlayedTestAudio] = useState(false);
-  const { networkSpeed, networkSpeedText } = useRnSpeedTest({});
-
-  // console.log('Network Speed:', networkSpeed);
+  const { networkSpeed, measureSpeed, finalSpeed, isTesting } =
+    useConnectionSpeed();
+  const displayedSpeed = finalSpeed ?? networkSpeed;
 
   const handleCameraRotation = () => {
     setBackCam(prev => !prev);
@@ -78,6 +78,19 @@ const DeviceSetup = ({ navigation }) => {
   useEffect(() => {
     if (!hasPermission) requestPermission();
   }, [hasPermission, requestPermission]);
+
+  useEffect(() => {
+    if (currentStep !== 'network' || isTesting || displayedSpeed === null) {
+      return;
+    }
+
+    setNetworkStatus('completed');
+    setRetryButton(Number(displayedSpeed) < 2);
+  }, [currentStep, isTesting, displayedSpeed]);
+
+  useEffect(() => {
+    measureSpeed();
+  }, [measureSpeed]);
 
   // camera permission
   if (!hasPermission) {
@@ -242,6 +255,85 @@ const DeviceSetup = ({ navigation }) => {
     t('internetConnection'),
   ];
 
+  const getNetworkUI = (speed, testing) => {
+    //calculating
+    if (testing === true) {
+      return (
+        <View
+          style={{
+            backgroundColor: theme.n900,
+            borderRadius: 11,
+            marginTop: 20,
+            marginBottom: 35,
+          }}
+        >
+          <Text
+            style={{
+              color: theme.n400,
+              textAlign: 'center',
+              paddingVertical: 15,
+              fontFamily: FONTS.regular,
+              fontSize: 14,
+            }}
+          >
+            Testing your internet connection...
+          </Text>
+        </View>
+      );
+    }
+    //warning if less than 2
+    if (speed !== null && Number(speed) < 2) {
+      return (
+        <View
+          style={{
+            backgroundColor: '#EBCDCD',
+            borderRadius: 10,
+            paddingHorizontal: 10,
+            borderColor: theme.white,
+            paddingVertical: 15,
+            marginTop: 14,
+          }}
+        >
+          <Text
+            style={{
+              color: 'red',
+              textAlign: 'center',
+              fontFamily: FONTS.regular,
+            }}
+          >
+            Poor network speed. You mmight experience lag during the interview.
+          </Text>
+        </View>
+      );
+    }
+    //success if GT 3
+    if (speed !== null && Number(speed) > 3) {
+      return (
+        <View
+          style={{
+            backgroundColor: Colors.greenLight,
+            borderRadius: 10,
+            paddingHorizontal: 10,
+            borderColor: theme.white,
+            paddingVertical: 15,
+            marginTop: 14,
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: FONTS.medium,
+              fontSize: 13,
+              color: theme.n600,
+              textAlign: 'center',
+            }}
+          >
+            Nice network speed Excellent for high-quality interview.
+          </Text>
+        </View>
+      );
+    }
+  };
+
   return (
     <View style={styles.safeArea}>
       <StatusBar
@@ -252,9 +344,6 @@ const DeviceSetup = ({ navigation }) => {
       <View style={styles.container}>
         {/* Header */}
         <Header heading={t('deviceSetup')} navigation={navigation} />
-
-        {/* Progress Bar */}
-        {/* <ProgressBar completion="14%" /> */}
 
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -268,11 +357,6 @@ const DeviceSetup = ({ navigation }) => {
                 fontSize: 22,
               }}
             >
-              {/* {t('cameraCheck')} */}
-
-              {/* dynamic heading */}
-              {/* {currentStep === 'camera' ? t('cameraCheck') : t('micCheck')} */}
-
               {heading}
             </Text>
 
@@ -284,9 +368,6 @@ const DeviceSetup = ({ navigation }) => {
                 color: theme.n800,
               }}
             >
-              {/* dynamic sub heading */}
-              {/* {t('cameraPara')} */}
-              {/* {currentStep === 'camera' ? t('cameraPara') : t('micPara')} */}
               {description}
             </Text>
           </View>
@@ -302,19 +383,6 @@ const DeviceSetup = ({ navigation }) => {
               >
                 <ArrowPathIcon size={25} color="white" />
               </TouchableOpacity>
-
-              {/* <View style={styles.cameraOverlay} pointerEvents="none">
-              <View style={styles.liveBadge}>
-                <View style={styles.liveDot} />
-                <Text style={styles.liveText}>{t('cameraLive')}</Text>
-              </View>
-
-              <Text style={styles.cameraIcon}>
-                <UserIcon color={theme.n500} size={60} />
-              </Text>
-
-              <Text style={styles.cameraLabel}>{t('cameraPreview')}</Text>
-            </View> */}
             </View>
           ) : currentStep === 'microphone' ? (
             <View
@@ -362,20 +430,58 @@ const DeviceSetup = ({ navigation }) => {
                 style={{
                   color: theme.n800,
                   fontFamily: FONTS.semiBold,
-                  fontSize: 18,
+                  fontSize: 58,
                   marginTop: 12,
                 }}
               >
-                {networkSpeedText}
+                {displayedSpeed !== null ? displayedSpeed : '0.0'}
               </Text>
-              <Text>Mbps</Text>
-              <Text>Download Speed</Text>
-              <Text>
-                <ActivityIndicator />
-                Running speed test, please wait...
+              <Text
+                style={{
+                  fontFamily: FONTS.medium,
+                  fontSize: 17,
+                  color: theme.n700,
+                }}
+              >
+                Mbps
+              </Text>
+              <Text
+                style={{
+                  fontFamily: FONTS.medium,
+                  fontSize: 13,
+                  color: theme.n700,
+                }}
+              >
+                Download Speed
+              </Text>
+              <Text
+                style={{
+                  fontFamily: FONTS.regular,
+                  fontSize: 12,
+                  color: theme.n700,
+                  marginTop: 3,
+                }}
+              >
+                {isTesting ? (
+                  <View
+                    style={{ display: 'flex', flexDirection: 'row', gap: 8 }}
+                  >
+                    <ActivityIndicator
+                      size={20}
+                      style={{ color: theme.greenLight }}
+                    />
+                    <Text style={{ color: theme.green }}>
+                      Running speed test, please wait...
+                    </Text>
+                  </View>
+                ) : null}
               </Text>
             </View>
           ) : null}
+
+          {currentStep === 'network'
+            ? getNetworkUI(displayedSpeed, isTesting)
+            : null}
 
           {/* device confirmation yea or no  */}
           {currentStep === 'camera' && (
@@ -601,13 +707,14 @@ const DeviceSetup = ({ navigation }) => {
                   if (isMicRecording) {
                     await handleStopMicCheck();
                   }
-
                   setMicrophoneStatus('pending');
                   setMicDuration('00:00');
-
                   await handleStartMicCheck();
                 } else if (currentStep === 'speaker') {
                   setHasPlayedTestAudio(false);
+                } else if (currentStep === 'network') {
+                  setNetworkStatus('running');
+                  await measureSpeed();
                 }
               }}
               // android_ripple={null}
@@ -615,6 +722,7 @@ const DeviceSetup = ({ navigation }) => {
                 backgroundColor: theme.n900,
                 paddingVertical: 10,
                 borderRadius: 9,
+                marginTop: 20,
               }}
             >
               <Text
@@ -629,21 +737,7 @@ const DeviceSetup = ({ navigation }) => {
               </Text>
             </Pressable>
           )}
-          {/* <View
-            style={{
-              backgroundColor: Colors.greenLight,
-              marginTop: 18,
-              paddingHorizontal: 15,
-              paddingVertical: 17,
-              borderRadius: 13,
-              fontFamily: FONTS.regular,
-              marginBottom: 27,
-            }}
-          >
-            <Text style={{ color: Colors.green }}>
-              Nice network speed. Excellent for high-quality interview.
-            </Text>
-          </View> */}
+
           <Text style={styles.sectionTitle}>{t('systemChecks')} </Text>
           <View
             style={{
@@ -733,23 +827,20 @@ const DeviceSetup = ({ navigation }) => {
               );
             })}
           </View>
-          {/* Information */}
-          {/* <View style={styles.infoBox}>
-            <Text style={styles.infoIcon}>
-              <LightBulbIcon color={theme.green} size={20} />
-            </Text>
-
-            <Text style={styles.infoText}>{t('bestExperience')}</Text>
-          </View> */}
         </ScrollView>
 
         {/* Bottom Container */}
-        <BottomContainer
-          onPress={() => navigation.navigate('BeforeYouBegin')}
-          title="Continue"
-        />
+        {cameraStatus === 'completed' &&
+          microphoneStatus === 'completed' &&
+          speakerStatus === 'completed' &&
+          networkStatus === 'completed' &&
+          displayedSpeed !== null && (
+            <BottomContainer
+              onPress={() => navigation.navigate('BeforeYouBegin')}
+              title="Continue"
+            />
+          )}
       </View>
-      {/* <AudioPlayer audioPath={audioPath} /> */}
     </View>
   );
 };
