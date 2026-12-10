@@ -2,7 +2,6 @@ import React from 'react';
 import { View, Pressable } from 'react-native';
 import AppText from './AppText';
 import { FONTS } from '../assets/fonts/DM_Sans';
-import theme from '../context/ThemeContext';
 const Button = ({ onPress, title, disabled = false }) => {
   return (
     <View>
