@@ -1,4 +1,5 @@
 import React, { useMemo, useEffect, useState, useContext } from 'react';
+import { PlayIcon } from 'react-native-heroicons/solid';
 import {
   View,
   StyleSheet,
@@ -8,11 +9,14 @@ import {
   TouchableOpacity,
   Pressable,
   ActivityIndicator,
+  Modal,
+  Platform,
 } from 'react-native';
 import { UserIcon, ArrowPathIcon } from 'react-native-heroicons/outline';
 
 import Header from '../components/Header';
 import BottomContainer from '../components/BottomContainer';
+import Button from '../components/Button';
 import AudioPlayer from '../components/AudioPlayer';
 
 import { useTheme } from '../context/ThemeContext';
@@ -30,6 +34,7 @@ import Sound from 'react-native-nitro-sound';
 import { FONTS } from '../assets/fonts/DM_Sans';
 import { SpeakerContextProvider } from '../context/SpeakerContext';
 import useConnectionSpeed from '../hooks/useConnectionSpeed';
+import { colorScheme } from 'nativewind';
 
 const DeviceSetup = ({ navigation }) => {
   const { pausePlayback } = useContext(SpeakerContextProvider);
@@ -64,6 +69,7 @@ const DeviceSetup = ({ navigation }) => {
   const { networkSpeed, measureSpeed, finalSpeed, isTesting } =
     useConnectionSpeed();
   const displayedSpeed = finalSpeed ?? networkSpeed;
+  const [showModal, setShowModel] = useState(false);
 
   const handleCameraRotation = () => {
     setBackCam(prev => !prev);
@@ -780,7 +786,9 @@ const DeviceSetup = ({ navigation }) => {
                       backgroundColor: isRunning
                         ? theme.green
                         : isCompleted
-                        ? theme.greenLight
+                        ? darkMode
+                          ? DarkColors.greenDark
+                          : Colors.greenLight
                         : theme.n400,
                       paddingHorizontal: 9,
                       paddingVertical: 4,
@@ -836,11 +844,107 @@ const DeviceSetup = ({ navigation }) => {
           networkStatus === 'completed' &&
           displayedSpeed !== null && (
             <BottomContainer
-              onPress={() => navigation.navigate('BeforeYouBegin')}
+              onPress={() => {
+                setShowModel(true);
+                // navigation.navigate('BeforeYouBegin');
+              }}
               title="Continue"
             />
           )}
       </View>
+      <Modal
+        transparent={true}
+        visible={showModal}
+        animationType="slide"
+        onRequestClose={() => setShowModel(false)}
+      >
+        <View
+          style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            // opacity: 0.78,
+            // backgroundColor: 'grey',
+            backgroundColor: 'rgba(0,0,0,0.78)',
+          }}
+        >
+          <View
+            style={{
+              width: '85%',
+              padding: 20,
+              backgroundColor: theme.n300,
+              borderRadius: 30,
+            }}
+          >
+            <View
+              style={{
+                justifyContent: 'center',
+                alignItems: 'center',
+
+                padding: 15,
+              }}
+            >
+              <View
+                style={{
+                  backgroundColor: darkMode
+                    ? DarkColors.greenDark
+                    : Colors.greenLight,
+                  borderRadius: 50,
+                  padding: 27,
+                  marginBottom: 20,
+                }}
+              >
+                <PlayIcon size={27} style={{ color: theme.green }} />
+              </View>
+              <Text
+                style={{
+                  color: theme.n900,
+                  fontSize: 25,
+                  fontFamily: FONTS.bold,
+                }}
+              >
+                Ready to Start?
+              </Text>
+              <Text
+                style={{
+                  color: theme.n600,
+                  textAlign: 'center',
+                  fontFamily: FONTS.regular,
+                  lineHeight: 20,
+                  padding: 20,
+                  fontSize: 14,
+                }}
+              >
+                You can practice before starting your interview, or begin the
+                interview directly.
+              </Text>
+            </View>
+            <View style={{ gap: 15, marginBottom: 10 }}>
+              <Button
+                onPress={() => {
+                  setShowModel(false);
+                  navigation.navigate('BeforeYouBegin');
+                }}
+                title="Start Practice"
+                buttonStyle={{
+                  backgroundColor: theme.n400,
+                  // color: 'black',
+                }}
+                textStyle={{
+                  color: theme.n900,
+                }}
+              />
+              <Button
+                onPress={() => {
+                  setShowModel(false);
+                  navigation.navigate('BeforeYouBegin');
+                }}
+                title="Begin Interview"
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
