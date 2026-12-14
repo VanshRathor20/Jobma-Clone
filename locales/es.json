@@ -105,5 +105,15 @@
   "didntReceiveCode": "¿No has recibido un código?",
   "contactRecruiter": "Contacta con tu reclutador",
   "interviewCodeInfo": "Tu código de entrevista suele tener entre 6 y 8 caracteres y se te ha enviado por correo electrónico o SMS.",
-  "continue": "Continuar"
+  "continue": "Continuar",
+  "videoQuestion": "Pregunta en video",
+  "tellUsAboutYourself": "Cuéntanos sobre ti y por qué te interesa este puesto en esta empresa.",
+  "lightingTip": "Busca un lugar bien iluminado y siéntate mirando hacia la luz. Asegúrate de que tu rostro se vea claramente en la cámara.",
+  "practiceSafeSpace": "¿Solo estás practicando? Estás en un espacio seguro.",
+  "practiceQuestionInfo": "Esta es solo una pregunta de práctica para comprobar tu audio y video. Tu respuesta no se enviará al empleador.",
+  "thinkTime": "TIEMPO PARA PENSAR",
+  "prepareYourAnswer": "Prepara tu respuesta",
+  "startRecording": "Comenzar a grabar",
+  "skipPractice": "Omitir práctica",
+  "nextQuestion": "Siguiente pregunta"
 }

@@ -106,5 +106,15 @@
   "didntReceiveCode": "Vous n'avez pas reçu de code ?",
   "contactRecruiter": "Contactez votre recruteur",
   "interviewCodeInfo": "Votre code d'entretien comporte généralement 6 à 8 caractères et vous a été envoyé par e-mail ou SMS.",
-  "continue": "Continuer"
+  "continue": "Continuer",
+  "videoQuestion": "Question vidéo",
+  "tellUsAboutYourself": "Parlez-nous de vous et expliquez pourquoi ce poste au sein de cette entreprise vous intéresse.",
+  "lightingTip": "Installez-vous dans un endroit bien éclairé, face à la lumière. Assurez-vous que votre visage soit clairement visible à la caméra.",
+  "practiceSafeSpace": "Vous vous entraînez simplement ? Ici, vous êtes dans un environnement bienveillant.",
+  "practiceQuestionInfo": "Il s'agit simplement d'une question d'entraînement pour tester votre audio et votre vidéo. Votre réponse ne sera pas envoyée à l'employeur.",
+  "thinkTime": "TEMPS DE RÉFLEXION",
+  "prepareYourAnswer": "Préparez votre réponse",
+  "startRecording": "Commencer l'enregistrement",
+  "skipPractice": "Passer l'entraînement",
+  "nextQuestion": "Question suivante"
 }

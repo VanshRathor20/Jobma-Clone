@@ -96,5 +96,15 @@
   "didntReceiveCode": "Didn't receive your token.",
   "contactRecruiter": "Contact your recruiter.",
   "interviewCodeInfo": "Your interview code is an 8–12 digit number sent to you by email or text.",
-  "continue": "Continue"
+  "continue": "Continue",
+  "videoQuestion": "Video Question",
+  "tellUsAboutYourself": "Tell us about yourself and why you're interested in this position at this Company",
+  "lightingTip": "Find a well-lit spot and sit facing the light. Make sure your face is clearly visible on camera.",
+  "practiceSafeSpace": "Just practicing? You're in a safe space.",
+  "practiceQuestionInfo": "This is just a practice question to check your audio and video. Your response won't be sent to the employer.",
+  "thinkTime": "THINK TIME",
+  "prepareYourAnswer": "Prepare your answer",
+  "startRecording": "Start Recording",
+  "skipPractice": "Skip Practice",
+  "nextQuestion": "Next question"
 }
