@@ -342,11 +342,6 @@ const DeviceSetup = ({ navigation }) => {
 
   return (
     <View style={styles.safeArea}>
-      <StatusBar
-        barStyle={darkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={theme.n100}
-      />
-
       <View style={styles.container}>
         {/* Header */}
         <Header heading={t('deviceSetup')} navigation={navigation} />
@@ -923,7 +918,7 @@ const DeviceSetup = ({ navigation }) => {
               <Button
                 onPress={() => {
                   setShowModel(false);
-                  navigation.navigate('BeforeYouBegin');
+                  navigation.navigate('QuesOne');
                 }}
                 title="Start Practice"
                 buttonStyle={{
