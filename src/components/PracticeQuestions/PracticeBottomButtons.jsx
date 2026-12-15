@@ -4,8 +4,10 @@ import { useTheme } from '../../context/ThemeContext';
 import { Colors, DarkColors } from '../../theme/colors';
 import { FONTS } from '../../assets/fonts/DM_Sans';
 import React, { useMemo } from 'react';
+import { useNavigation } from '@react-navigation/native';
 
 export default function PracticeBottomButtons({ title, title2 }) {
+  const navigation = useNavigation();
   const { darkMode } = useTheme();
 
   const theme = darkMode ? DarkColors : Colors;
@@ -17,7 +19,11 @@ export default function PracticeBottomButtons({ title, title2 }) {
   return (
     <View>
       <View style={styles.bottomContainer}>
-        <TouchableOpacity style={styles.skipButton} activeOpacity={1}>
+        <TouchableOpacity
+          style={styles.skipButton}
+          activeOpacity={1}
+          onPress={() => navigation.navigate('SkipPractice')}
+        >
           <Text style={styles.skipButtonText}>{title}</Text>
         </TouchableOpacity>
 
