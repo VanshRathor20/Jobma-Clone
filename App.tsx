@@ -5,7 +5,13 @@
  * @format
  */
 
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+  BackHandler,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -16,7 +22,7 @@ import './i18n';
 import { ThemeProvider } from './src/context/ThemeContext';
 import { useState } from 'react';
 import SpeakerContext from './src/context/SpeakerContext';
-
+import React, { useEffect } from 'react';
 // import RnSpeedTestProvider, {
 //   useRnSpeedTest,
 //   RnSpeedTestConfig,
@@ -61,6 +67,20 @@ function App() {
 }
 
 function AppContent() {
+  useEffect(() => {
+    const backAction = () => {
+      // Return true to stop default back button behavior
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    // Clean up the listener when the component unmounts
+    return () => backHandler.remove();
+  }, []);
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
