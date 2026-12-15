@@ -4,7 +4,7 @@
     "**/*.ts",
     "**/*.tsx",
     "nativewind-env.d.ts"
-  ],
+, "src/hooks/useStopWatch.js", "src/hooks/useTimer.js"  ],
   "exclude": [
     "**/node_modules",
     "**/Pods"

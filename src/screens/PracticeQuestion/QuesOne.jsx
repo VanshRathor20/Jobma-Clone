@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   StatusBar,
   TouchableOpacity,
+  Button,
 } from 'react-native';
 
 import {
@@ -24,12 +25,20 @@ import { useTheme } from '../../context/ThemeContext';
 import { Colors, DarkColors } from '../../theme/colors';
 import { useTranslation } from 'react-i18next';
 import { FONTS } from '../../assets/fonts/DM_Sans';
-// import { useTranslation } from 'react-i18next';
+import {
+  Camera,
+  useCameraDevice,
+  useCameraPermission,
+} from 'react-native-vision-camera';
+import { uses24HourClock } from 'react-native-localize';
+import useTimer from '../../hooks/useTimer';
 
 const QuestionScreen = ({ navigation }) => {
   const { t } = useTranslation();
 
   const { darkMode } = useTheme();
+
+  const { startTimer, setTime, remainingTime, clearTime } = useTimer();
 
   const theme = darkMode ? DarkColors : Colors;
 
@@ -38,18 +47,78 @@ const QuestionScreen = ({ navigation }) => {
     [theme, darkMode],
   );
 
-  const [selectedTab, setSelectedTab] = useState('question');
-  const [secondLeft, setSecondLeft] = useState(60);
+  const getThinkTime = () => {
+    return 10;
+  };
+
+  const getRecordingTime = () => {
+    return 10;
+  };
 
   useEffect(() => {
-    if (secondLeft <= 0) {
+    const thinkTime = getThinkTime();
+
+    if (thinkTime > 0) {
+      setTime(thinkTime);
+      startTimer();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (remainingTime == 0 && isCameraActive) {
+      handleCameraOff();
       return;
     }
-    const timeOut = setInterval(() => {
-      setSecondLeft(secondLeft - 1);
-    }, 1000);
-    return () => clearInterval(timeOut);
-  }, [secondLeft]);
+
+    if (remainingTime == 0) {
+      clearTime();
+      const recordingTime = getRecordingTime();
+      setTime(recordingTime);
+      setIsCameraActive(true);
+      startTimer();
+    }
+  }, [remainingTime]);
+
+  const [selectedTab, setSelectedTab] = useState('question');
+  const [secondLeft, setSecondLeft] = useState(60);
+  const [cameraPosition, setCameraPosition] = useState('front');
+  const [isCameraActive, setIsCameraActive] = useState(false);
+  const { hasPermission, requestPermission } = useCameraPermission();
+  const [secondIncrease, setSecondIncrease] = useState(0);
+  const device = useCameraDevice(cameraPosition);
+
+  // useEffect(() => {
+  //   if (secondLeft <= 0) {
+  //     return;
+  //   }
+  //   const timeOut = setInterval(() => {
+  //     setSecondLeft(secondLeft - 1);
+  //   }, 1000);
+  //   return () => clearInterval(timeOut);
+  // }, [secondLeft]);
+
+  // useEffect(() => {
+  //   if (secondIncrease >= 60) {
+  //     setIsCameraActive(false);
+  //   }
+  //   const timeInce = setInterval(() => {
+  //     setSecondIncrease(secondIncrease + 1);
+  //   }, 1000);
+  //   return () => clearInterval(timeInce);
+  // }, [secondIncrease]);
+
+  const handleCameraOn = () => {
+    setIsCameraActive(true);
+  };
+
+  const handleCameraOff = () => {
+    setIsCameraActive(false);
+    clearTime();
+  };
+
+  useEffect(() => {
+    if (!hasPermission) requestPermission();
+  }, [hasPermission, requestPermission]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -61,7 +130,6 @@ const QuestionScreen = ({ navigation }) => {
       <View style={styles.container}>
         {/* Header */}
         <PracticeHeader />
-
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
@@ -134,31 +202,64 @@ const QuestionScreen = ({ navigation }) => {
 
           {/* Camera / Think Time UI */}
           <View style={styles.cameraContainer}>
-            {/* Rotate Camera Icon */}
-            <TouchableOpacity style={styles.rotateButton} activeOpacity={1}>
-              <ArrowPathIcon size={23} color="#FFFFFF" />
-            </TouchableOpacity>
+            {isCameraActive && hasPermission && device != null && (
+              <View style={StyleSheet.absoluteFill}>
+                <Camera
+                  style={StyleSheet.absoluteFill}
+                  device={device}
+                  isActive={isCameraActive}
+                />
 
-            {/* Think Time */}
-            <View style={styles.thinkTimeContent}>
-              <Text style={styles.thinkTitle}> {t('thinkTime')}</Text>
+                {/* Recording Timer */}
+                <View style={styles.recordingTimer}>
+                  <View style={styles.recordButtonDot} />
+                  <Text style={styles.recordingTimerText}>
+                    00:{String(secondLeft - remainingTime).padStart(2, '0')}
+                  </Text>
+                </View>
 
-              <View style={styles.timerCircle}>
-                <Text style={styles.timerText}>{secondLeft}</Text>
+                {/* Stop Button */}
+                <TouchableOpacity
+                  onPress={handleCameraOff}
+                  style={styles.stopButton}
+                  activeOpacity={0.8}
+                >
+                  <View style={styles.stopIcon} />
+                  <Text style={styles.stopButtonText}>Stop</Text>
+                </TouchableOpacity>
               </View>
+            )}
 
-              <Text style={styles.prepareText}> {t('prepareYourAnswer')}</Text>
-            </View>
+            {!isCameraActive && (
+              <>
+                <TouchableOpacity style={styles.rotateButton} activeOpacity={1}>
+                  <ArrowPathIcon size={23} color="#FFFFFF" />
+                </TouchableOpacity>
 
-            {/* Recording Button UI */}
-            <TouchableOpacity style={styles.recordButton} activeOpacity={1}>
-              <View style={styles.recordButtonDot} />
+                <View style={styles.thinkTimeContent}>
+                  <Text style={styles.thinkTitle}>{t('thinkTime')}</Text>
 
-              <Text style={styles.recordButtonText}>
-                {' '}
-                {t('startRecording')}
-              </Text>
-            </TouchableOpacity>
+                  <View style={styles.timerCircle}>
+                    <Text style={styles.timerText}>{remainingTime}</Text>
+                  </View>
+
+                  <Text style={styles.prepareText}>
+                    {t('prepareYourAnswer')}
+                  </Text>
+                </View>
+
+                <TouchableOpacity
+                  onPress={handleCameraOn}
+                  style={styles.recordButton}
+                  activeOpacity={1}
+                >
+                  <View style={styles.recordButtonDot} />
+                  <Text style={styles.recordButtonText}>
+                    {t('startRecording')}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
           </View>
         </ScrollView>
 
@@ -401,5 +502,56 @@ const createStyles = (theme, darkMode) =>
       fontSize: 12,
       color: '#FFFFFF',
       fontFamily: FONTS.medium,
+    },
+    recordingTimer: {
+      position: 'absolute',
+      top: 16,
+      left: 16,
+      height: 32,
+      minWidth: 76,
+      paddingHorizontal: 12,
+      borderRadius: 20,
+      backgroundColor: theme.danger,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 7,
+      zIndex: 10,
+    },
+
+    recordingTimerText: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: '600',
+    },
+
+    stopButton: {
+      position: 'absolute',
+      bottom: 16,
+      right: 16,
+      height: 40,
+      minWidth: 90,
+      paddingHorizontal: 16,
+      borderRadius: 25,
+      backgroundColor: '#E53935',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 9,
+      zIndex: 10,
+      elevation: 4,
+    },
+
+    stopIcon: {
+      width: 10,
+      height: 10,
+      backgroundColor: '#FFFFFF',
+      borderRadius: 2,
+    },
+
+    stopButtonText: {
+      color: '#FFFFFF',
+      fontSize: 14,
+      fontWeight: '600',
     },
   });
