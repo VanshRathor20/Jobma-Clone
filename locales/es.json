@@ -115,5 +115,23 @@
   "prepareYourAnswer": "Prepara tu respuesta",
   "startRecording": "Comenzar a grabar",
   "skipPractice": "Omitir práctica",
-  "nextQuestion": "Siguiente pregunta"
+  "nextQuestion": "Siguiente pregunta",
+  "skipPractice": {
+    "header": "Instrucciones",
+    "subtitle": "CÓMO FUNCIONA",
+    "title": "Antes de continuar",
+    "intro": "Revisa estas pautas para garantizar una experiencia de entrevista sin problemas:",
+    "monitoringTitle": "🔒 Supervisión de la entrevista",
+    "monitoringDescription": "Para garantizar la imparcialidad, esta entrevista puede ser supervisada. Algunas actividades, como cambiar de ventana o copiar y pegar, pueden ser señaladas.",
+    "cameraTitle": "🎥 Uso de la cámara y el micrófono",
+    "cameraDescription": "Mantén la cámara y el micrófono ENCENDIDOS durante toda la entrevista.",
+    "cameraReminder": "Mira la pantalla mientras respondes, tal como lo harías en una entrevista en directo.",
+    "timedTitle": "⏱️ Preguntas con límite de tiempo",
+    "timedDescription": "Algunas preguntas pueden tener un límite de tiempo establecido.",
+    "timedSubmission": "Tus respuestas se enviarán automáticamente cuando se agote el tiempo.",
+    "helpTitle": "🛠️ ¿Necesitas ayuda?",
+    "helpDescription": "Si tienes algún problema técnico, ponte en contacto con:",
+    "liveChat": "También puedes utilizar el chat en vivo en la esquina inferior derecha de la pantalla de tu entrevista.",
+    "startButton": "Estoy listo para comenzar"
+  }
 }

@@ -116,5 +116,23 @@
   "prepareYourAnswer": "Préparez votre réponse",
   "startRecording": "Commencer l'enregistrement",
   "skipPractice": "Passer l'entraînement",
-  "nextQuestion": "Question suivante"
+  "nextQuestion": "Question suivante",
+  "skipPractice": {
+    "header": "Instructions",
+    "subtitle": "COMMENT ÇA MARCHE",
+    "title": "Avant de continuer",
+    "intro": "Veuillez consulter ces consignes afin de garantir le bon déroulement de votre entretien :",
+    "monitoringTitle": "🔒 Surveillance de l'entretien",
+    "monitoringDescription": "Afin de garantir l'équité, cet entretien peut être surveillé. Certaines activités, comme le changement de fenêtre ou les actions de copier-coller, peuvent être signalées.",
+    "cameraTitle": "🎥 Utilisation de la caméra et du microphone",
+    "cameraDescription": "Gardez votre caméra et votre microphone ACTIVÉS pendant toute la durée de l'entretien.",
+    "cameraReminder": "Regardez l'écran lorsque vous répondez, comme lors d'un entretien en direct.",
+    "timedTitle": "⏱️ Questions chronométrées",
+    "timedDescription": "Certaines questions peuvent avoir une limite de temps.",
+    "timedSubmission": "Vos réponses seront automatiquement envoyées lorsque le temps sera écoulé.",
+    "helpTitle": "🛠️ Besoin d'aide ?",
+    "helpDescription": "Si vous rencontrez des problèmes techniques, veuillez contacter :",
+    "liveChat": "Vous pouvez également utiliser le chat en direct situé dans le coin inférieur droit de votre écran d'entretien.",
+    "startButton": "Je suis prêt(e) à commencer"
+  }
 }

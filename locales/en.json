@@ -106,5 +106,23 @@
   "prepareYourAnswer": "Prepare your answer",
   "startRecording": "Start Recording",
   "skipPractice": "Skip Practice",
-  "nextQuestion": "Next question"
+  "nextQuestion": "Next question",
+  "skipPractice": {
+    "header": "Instructions",
+    "subtitle": "HOW IT WORKS",
+    "title": "Before You Proceed",
+    "intro": "Please review these guidelines to ensure a smooth interview experience:",
+    "monitoringTitle": "🔒 Interview Monitoring",
+    "monitoringDescription": "To maintain fairness, this interview may be proctored and flagged for activities such as window switching, copy-paste actions, etc.",
+    "cameraTitle": "🎥 Camera & Microphone Usage",
+    "cameraDescription": "Keep your camera and microphone ON during the entire interview.",
+    "cameraReminder": "Look into the screen while responding - as you would in a live interview.",
+    "timedTitle": "⏱️ Timed Questions",
+    "timedDescription": "Some questions may have a set time limit.",
+    "timedSubmission": "Your answers will be automatically submitted once time runs out.",
+    "helpTitle": "🛠️ Need Help?",
+    "helpDescription": "If you run into any technical issues, please contact:",
+    "liveChat": "Or use the live chat in the bottom-right corner of your interview screen.",
+    "startButton": "I'm Ready to Start"
+  }
 }
