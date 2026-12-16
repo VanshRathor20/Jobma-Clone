@@ -1,5 +1,4 @@
 export const Colors = {
-  // Brand
   green: '#47B072',
   greenLight: '#E8F7EF',
   purple: '#7C3AED',
@@ -7,9 +6,8 @@ export const Colors = {
   yellow: '#F59E0B',
   orange: '#F97316',
   danger: '#DC2626',
-  white: '#ffffff',
+  white: '#FFFFFF',
 
-  // Neutrals
   n900: '#0F1115',
   n800: '#1C2028',
   n700: '#374151',
@@ -20,23 +18,27 @@ export const Colors = {
   n200: '#F3F4F6',
   n150: '#F7F8FA',
   n100: '#FAFBFC',
-  white: '#FFFFFF',
   dark: '#374151',
+
+  background: '#F8F8F8',
+  card: '#FFFFFF',
+  text: '#222222',
+  textSecondary: '#777777',
+  border: '#EEEEEE',
+  buttonText: '#FFFFFF',
 };
 
 export const DarkColors = {
-  // Brand (same as light theme)
   green: '#47B072',
-  // greenLight: '#E8F7EF',
+  greenLight: '#255c3b',
   greenDark: '#255c3b',
   purple: '#7C3AED',
-  purpleLight: '#F3EFFE',
+  purpleLight: '#35234F',
   yellow: '#F59E0B',
   orange: '#F97316',
   danger: '#DC2626',
-  // white: '#FFFFFF',
+  white: '#FFFFFF',
 
-  // Dark Neutrals
   n900: '#FFFFFF',
   n800: '#F3F4F6',
   n700: '#D1D5DB',
@@ -47,5 +49,12 @@ export const DarkColors = {
   n200: '#1F2937',
   n150: '#171B23',
   n100: '#0F1115',
-  // white: '#ffffff',
+  dark: '#D1D5DB',
+
+  background: '#0F1115',
+  card: '#171B23',
+  text: '#FFFFFF',
+  textSecondary: '#9CA3AF',
+  border: '#374151',
+  buttonText: '#FFFFFF',
 };

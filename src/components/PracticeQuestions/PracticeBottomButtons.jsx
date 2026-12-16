@@ -27,7 +27,11 @@ export default function PracticeBottomButtons({ title, title2 }) {
           <Text style={styles.skipButtonText}>{title}</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.nextButton} activeOpacity={1}>
+        <TouchableOpacity
+          style={styles.nextButton}
+          activeOpacity={1}
+          onPress={() => navigation.navigate('QuesTwo')}
+        >
           <Text style={styles.nextButtonText}>{title2}</Text>
         </TouchableOpacity>
       </View>

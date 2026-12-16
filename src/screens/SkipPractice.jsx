@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -11,9 +11,16 @@ import {
 } from 'react-native';
 import { FONTS } from '../assets/fonts/DM_Sans';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '../context/ThemeContext';
+import { Colors, DarkColors } from '../theme/colors';
 
 const SkipPractice = () => {
   const { t } = useTranslation();
+  const { darkMode } = useTheme();
+
+  const theme = darkMode ? DarkColors : Colors;
+
+  const styles = useMemo(() => createStyles(theme), [theme]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -101,123 +108,118 @@ const SkipPractice = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8F8F8',
-    marginTop: 30,
-  },
+const createStyles = theme =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.background,
+      marginTop: 30,
+    },
 
-  header: {
-    height: 55,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+    header: {
+      height: 55,
+      backgroundColor: theme.card,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
 
-  headerTitle: {
-    fontSize: 17,
-    // fontWeight: '600',
-    color: '#333333',
-    fontFamily: FONTS.bold,
-  },
-  horizontalLine: {
-    borderWidth: 0.7,
-    borderColor: '#EEEEEE',
-  },
+    headerTitle: {
+      fontSize: 17,
+      color: theme.text,
+      fontFamily: FONTS.bold,
+    },
 
-  scrollView: {
-    flex: 1,
-  },
+    horizontalLine: {
+      borderWidth: 0.7,
+      borderColor: theme.border,
+    },
 
-  scrollContent: {
-    // paddingHorizontal: 15,
-    // paddingTop: 15,
-    // paddingBottom: 20,
-    padding: 18,
-    paddingBottom: 80,
-  },
+    scrollView: {
+      flex: 1,
+    },
 
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#EEEEEE',
-    // paddingHorizontal: 19,
-    // paddingVertical: 19,
-    minHeight: 815,
-    padding: 20,
-  },
+    scrollContent: {
+      padding: 18,
+      paddingBottom: 80,
+    },
 
-  subtitle: {
-    fontSize: 13,
-    color: '#777777',
-    fontWeight: '500',
-    marginBottom: 10,
-    fontFamily: FONTS.medium,
-  },
+    card: {
+      backgroundColor: theme.card,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: theme.border,
+      minHeight: 815,
+      padding: 20,
+    },
 
-  title: {
-    fontSize: 20,
-    fontWeight: '700',
-    fontFamily: FONTS.bold,
-    color: '#222222',
-    marginBottom: 23,
-  },
+    subtitle: {
+      fontSize: 13,
+      color: theme.textSecondary,
+      fontWeight: '500',
+      marginBottom: 10,
+      fontFamily: FONTS.medium,
+    },
 
-  intro: {
-    fontSize: 18,
-    lineHeight: 21,
-    color: '#111111',
-    marginBottom: 26,
-    fontFamily: FONTS.medium,
-  },
+    title: {
+      fontSize: 20,
+      fontWeight: '700',
+      fontFamily: FONTS.bold,
+      color: theme.text,
+      marginBottom: 23,
+    },
 
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#111111',
-    marginBottom: 23,
-    fontFamily: FONTS.bold,
-  },
+    intro: {
+      fontSize: 18,
+      lineHeight: 21,
+      color: theme.text,
+      marginBottom: 26,
+      fontFamily: FONTS.medium,
+    },
 
-  description: {
-    fontSize: 20,
-    lineHeight: 20,
-    color: '#111111',
-    marginBottom: 26,
-    fontFamily: FONTS.medium,
-  },
+    sectionTitle: {
+      fontSize: 20,
+      fontWeight: '700',
+      color: theme.text,
+      marginBottom: 23,
+      fontFamily: FONTS.bold,
+    },
 
-  email: {
-    fontSize: 18,
-    color: '#9144A5',
-    textDecorationLine: 'underline',
-    marginBottom: 22,
-    fontFamily: FONTS.medium,
-  },
+    description: {
+      fontSize: 20,
+      lineHeight: 20,
+      color: theme.text,
+      marginBottom: 26,
+      fontFamily: FONTS.medium,
+    },
 
-  footer: {
-    backgroundColor: '#F8F8F8',
-    paddingHorizontal: 20,
-    // paddingTop: 10,
-    paddingBottom: 10,
-  },
+    email: {
+      fontSize: 18,
+      color: theme.purple,
+      textDecorationLine: 'underline',
+      marginBottom: 22,
+      fontFamily: FONTS.medium,
+    },
 
-  startButton: {
-    height: 55,
-    backgroundColor: '#4CAF7D',
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+    footer: {
+      backgroundColor: theme.background,
+      paddingHorizontal: 20,
+      paddingBottom: 10,
+    },
 
-  buttonText: {
-    fontSize: 17,
-    color: '#FFFFFF',
-    fontWeight: '500',
-    fontFamily: FONTS.regular,
-  },
-});
+    startButton: {
+      height: 55,
+      backgroundColor: theme.green,
+      borderRadius: 12,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
+    buttonText: {
+      fontSize: 17,
+      color: theme.buttonText,
+      fontWeight: '500',
+      fontFamily: FONTS.regular,
+    },
+  });
 
 export default SkipPractice;
