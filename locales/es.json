@@ -132,6 +132,10 @@
     "helpTitle": "🛠️ ¿Necesitas ayuda?",
     "helpDescription": "Si tienes algún problema técnico, ponte en contacto con:",
     "liveChat": "También puedes utilizar el chat en vivo en la esquina inferior derecha de la pantalla de tu entrevista.",
-    "startButton": "Estoy listo para comenzar"
+    "startButton": "Estoy listo para comenzar",
+    "challenge_question": "Describe una situación en la que enfrentaste un desafío en tu puesto de trabajo y cómo lo superaste.",
+    "speaking_instruction": "Habla con claridad y a un ritmo normal. Evita las palabras de relleno: la IA analiza tu tono y ritmo al hablar.",
+    "practice_safe_title": "¿Solo estás practicando? Estás en un espacio seguro.",
+    "practice_safe_description": "Esta es solo una pregunta de práctica para comprobar tu audio y vídeo. Tu respuesta no se enviará al empleador."
   }
 }

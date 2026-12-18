@@ -32,8 +32,10 @@ import {
 } from 'react-native-vision-camera';
 import { uses24HourClock } from 'react-native-localize';
 import useTimer from '../../hooks/useTimer';
+import SelectedTabHeader from '../../components/PracticeQuestions/SelectedTabHeader';
+import PracticeQuestionaries from '../../components/PracticeQuestions/PracticeQuestionaries';
 
-const QuestionScreen = ({ navigation }) => {
+const QuestionScreen = ({ navigation, QuesNum }) => {
   const { t } = useTranslation();
 
   const { darkMode } = useTheme();
@@ -87,26 +89,6 @@ const QuestionScreen = ({ navigation }) => {
   const [secondIncrease, setSecondIncrease] = useState(0);
   const device = useCameraDevice(cameraPosition);
 
-  // useEffect(() => {
-  //   if (secondLeft <= 0) {
-  //     return;
-  //   }
-  //   const timeOut = setInterval(() => {
-  //     setSecondLeft(secondLeft - 1);
-  //   }, 1000);
-  //   return () => clearInterval(timeOut);
-  // }, [secondLeft]);
-
-  // useEffect(() => {
-  //   if (secondIncrease >= 60) {
-  //     setIsCameraActive(false);
-  //   }
-  //   const timeInce = setInterval(() => {
-  //     setSecondIncrease(secondIncrease + 1);
-  //   }, 1000);
-  //   return () => clearInterval(timeInce);
-  // }, [secondIncrease]);
-
   const handleCameraOn = () => {
     setIsCameraActive(true);
   };
@@ -129,74 +111,56 @@ const QuestionScreen = ({ navigation }) => {
 
       <View style={styles.container}>
         {/* Header */}
-        <PracticeHeader />
+        <PracticeHeader QuesNum={1} completion={14} />
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
           {/* Tabs */}
-          <View style={styles.tabsContainer}>
-            <View style={styles.videoIconBox}>
-              <VideoCameraIcon size={17} color={theme.green} />
-            </View>
+          <SelectedTabHeader
+            icon={<VideoCameraIcon size={18} color={theme.green} />}
+            tab1={t('videoQuestion')}
+            tab2={t('videoResponse')}
+          />
 
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => setSelectedTab('question')}
-              style={[
-                styles.tabButton,
-                selectedTab === 'question' && styles.selectedTab,
-              ]}
-            >
-              <Text
-                style={[
-                  styles.tabText,
-                  selectedTab === 'question' && styles.selectedTabText,
-                ]}
-              >
-                {t('videoQuestion')}
-              </Text>
-            </TouchableOpacity>
+          {/* questions and two info boxes */}
+          {/* <PracticeQuestionaries
+            ques={t('tellUsAboutYourself')}
+            lightingText={t('speaking_instruction')}
+            practiceSafeTitle={t('practiceSafeSpace')}
+            practiceSafeDesc={t('practiceQuestionInfo')}
+            bulbIcon={<LightBulbIcon size={17} color={theme.yellow} />}
+            checkIcon={<CheckIcon size={17} color={theme.white} />}
+          /> */}
 
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => setSelectedTab('response')}
-              style={[
-                styles.tabButton,
-                selectedTab === 'response' && styles.selectedTab,
-              ]}
-            >
-              <Text
-                style={[
-                  styles.tabText,
-                  selectedTab === 'response' && styles.selectedTabText,
-                ]}
-              >
-                Video Question
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <Text style={styles.questionText}>
+            Tell us about yourself and why you're interested in this position at
+            this Company
+          </Text>
 
-          {/* Question */}
-          <Text style={styles.questionText}>{t('tellUsAboutYourself')}</Text>
-
-          {/* Lighting Information */}
+          {/* Speaking / Tip Information */}
           <View style={styles.tipContainer}>
-            <LightBulbIcon size={19} color={darkMode ? '#F3C95E' : '#DDAE32'} />
-
-            <Text style={styles.tipText}>{t('lightingTip')}</Text>
+            <LightBulbIcon size={17} color={theme.yellow} />
+            <Text style={styles.tipText}>
+              Find a well-lit spot and sit facing the light. Make sure your face
+              is clearly visible on camera.
+            </Text>
           </View>
 
           {/* Practice Information */}
           <View style={styles.infoContainer}>
             <View style={styles.checkIconContainer}>
-              <CheckIcon size={20} color="#FFFFFF" />
+              <CheckIcon size={17} color={theme.white} />
             </View>
 
             <View style={styles.infoContent}>
-              <Text style={styles.infoHeading}>{t('practiceSafeSpace')}</Text>
-
-              <Text style={styles.infoText}>{t('practiceQuestionInfo')}</Text>
+              <Text style={styles.infoHeading}>
+                Just practicing? You're in a safe space.
+              </Text>
+              <Text style={styles.infoText}>
+                This is just a practice question to check your audio and video.
+                Your response won't be sent to the employer.
+              </Text>
             </View>
           </View>
 

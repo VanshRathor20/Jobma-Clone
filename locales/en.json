@@ -123,6 +123,10 @@
     "helpTitle": "🛠️ Need Help?",
     "helpDescription": "If you run into any technical issues, please contact:",
     "liveChat": "Or use the live chat in the bottom-right corner of your interview screen.",
-    "startButton": "I'm Ready to Start"
+    "startButton": "I'm Ready to Start",
+    "challenge_question": "Describe a time you faced a challenge in your role and how you overcame it.",
+    "speaking_instruction": "Speak clearly and at a normal pace. Avoid filler words — the AI analyses tone and pace.",
+    "practice_safe_title": "Just practicing? You're in a safe space.",
+    "practice_safe_description": "This is just a practice question to check your audio and video. Your response won't be sent to the employer."
   }
 }

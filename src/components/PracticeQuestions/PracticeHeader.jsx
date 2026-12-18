@@ -5,8 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { Colors, DarkColors } from '../../theme/colors';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-
-const PracticeHeader = () => {
+const PracticeHeader = ({ QuesNum, completion }) => {
   const { t } = useTranslation();
   const { darkMode } = useTheme();
 
@@ -30,11 +29,11 @@ const PracticeHeader = () => {
           <Text style={styles.practiceText}>{t('Practice')}</Text>
         </View>
 
-        <Text style={styles.questionText}>Q. 1/8</Text>
+        <Text style={styles.questionText}>Q. {QuesNum}/8</Text>
 
         {/* Progress Bar */}
         <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: 20 }]} />
+          <View style={[styles.progressFill, { width: `${completion}%` }]} />
         </View>
 
         {/* Timer */}

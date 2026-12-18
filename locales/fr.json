@@ -133,6 +133,10 @@
     "helpTitle": "🛠️ Besoin d'aide ?",
     "helpDescription": "Si vous rencontrez des problèmes techniques, veuillez contacter :",
     "liveChat": "Vous pouvez également utiliser le chat en direct situé dans le coin inférieur droit de votre écran d'entretien.",
-    "startButton": "Je suis prêt(e) à commencer"
+    "startButton": "Je suis prêt(e) à commencer",
+    "challenge_question": "Décrivez une situation dans laquelle vous avez rencontré un défi dans votre poste et expliquez comment vous l'avez surmonté.",
+    "speaking_instruction": "Parlez clairement et à un rythme normal. Évitez les mots de remplissage — l'IA analyse votre ton et votre débit.",
+    "practice_safe_title": "Vous êtes simplement en train de vous entraîner ? Vous êtes dans un espace sécurisé.",
+    "practice_safe_description": "Il s'agit simplement d'une question d'entraînement pour vérifier votre audio et votre vidéo. Votre réponse ne sera pas envoyée à l'employeur."
   }
 }
