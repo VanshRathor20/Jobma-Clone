@@ -13,6 +13,8 @@ import QuesTwo from '../screens/PracticeQuestion/QuesTwo';
 import QuesThree from '../screens/PracticeQuestion/QuesThree';
 import QuesFour from '../screens/PracticeQuestion/QuesFour';
 import QuesFive from '../screens/PracticeQuestion/QuesFive';
+import QuesSix from '../screens/PracticeQuestion/QuesSix';
+import QuesSeven from '../screens/PracticeQuestion/QuesSeven';
 
 const Stack = createNativeStackNavigator();
 
@@ -23,7 +25,7 @@ const StackNavigation = () => {
         headerShown: false,
       }}
       // initialRouteName="WelcomePage"
-      initialRouteName="QuesOne"
+      initialRouteName="QuesSix"
     >
       <Stack.Screen name="WelcomePage" component={WelcomePage} />
 
@@ -51,6 +53,8 @@ const StackNavigation = () => {
       <Stack.Screen name="QuesThree" component={QuesThree} />
       <Stack.Screen name="QuesFour" component={QuesFour} />
       <Stack.Screen name="QuesFive" component={QuesFive} />
+      <Stack.Screen name="QuesSix" component={QuesSix} />
+      <Stack.Screen name="QuesSeven" component={QuesSeven} />
     </Stack.Navigator>
   );
 };

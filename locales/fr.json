@@ -207,5 +207,10 @@
   "practice_message": "Vous vous entraînez simplement ? Vous êtes dans un espace sécurisé.",
   "practice_description": "Il s'agit simplement d'une question d'entraînement pour vérifier votre audio et votre vidéo. Votre réponse ne sera pas envoyée à l'employeur.",
   "your_answer": "VOTRE RÉPONSE",
-  "tap_to_upload": "Appuyez pour télécharger un fichier"
+  "tap_to_upload": "Appuyez pour télécharger un fichier",
+  "question_type": "Vrai ou Faux",
+  "title": "Vérification rapide",
+  "question": "Un travail d'équipe efficace nécessite une communication ouverte et la volonté d'écouter différents points de vue.",
+  "option_true": "Vrai",
+  "option_false": "Faux"
 }

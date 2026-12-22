@@ -198,5 +198,10 @@
   "practice_message": "Just practicing? You're in a safe space.",
   "practice_description": "This is just a practice question to check your audio and video. Your response won't be sent to the employer.",
   "your_answer": "YOUR ANSWER",
-  "tap_to_upload": "Tap to upload a file"
+  "tap_to_upload": "Tap to upload a file",
+  "question_type": "True or False",
+  "title": "Quick Check",
+  "question": "Effective teamwork requires open communication and a willingness to listen to different perspectives.",
+  "option_true": "True",
+  "option_false": "False"
 }

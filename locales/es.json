@@ -206,5 +206,10 @@
   "practice_message": "¿Solo estás practicando? Este es un espacio seguro.",
   "practice_description": "Esta es solo una pregunta de práctica para comprobar tu audio y vídeo. Tu respuesta no se enviará al empleador.",
   "your_answer": "TU RESPUESTA",
-  "tap_to_upload": "Toca para subir un archivo"
+  "tap_to_upload": "Toca para subir un archivo",
+  "question_type": "Verdadero o Falso",
+  "title": "Comprobación rápida",
+  "question": "El trabajo en equipo eficaz requiere una comunicación abierta y la disposición para escuchar diferentes perspectivas.",
+  "option_true": "Verdadero",
+  "option_false": "Falso"
 }

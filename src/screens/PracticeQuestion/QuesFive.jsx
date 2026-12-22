@@ -81,7 +81,7 @@ const QuesFour = ({ navigation }) => {
         <PracticeBottomButtons
           title={t('skip_practice')}
           title2={t('next_question')}
-          onPress={() => navigation.navigate('QuesFive')}
+          onPress={() => navigation.navigate('QuesSix')}
         />
       </View>
     </View>
