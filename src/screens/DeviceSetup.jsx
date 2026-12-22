@@ -137,7 +137,6 @@ const DeviceSetup = ({ navigation }) => {
       });
 
       await Sound.startRecorder();
-
       setCameraStatus('completed');
       setMicrophoneStatus('running');
       setIsMicRecording(true);
@@ -282,7 +281,7 @@ const DeviceSetup = ({ navigation }) => {
               fontSize: 14,
             }}
           >
-            Testing your internet connection...
+            {t('internet_testing')}
           </Text>
         </View>
       );
@@ -307,7 +306,7 @@ const DeviceSetup = ({ navigation }) => {
               fontFamily: FONTS.regular,
             }}
           >
-            Poor network speed. You mmight experience lag during the interview.
+            {t('poor_network')}
           </Text>
         </View>
       );
@@ -333,7 +332,7 @@ const DeviceSetup = ({ navigation }) => {
               textAlign: 'center',
             }}
           >
-            Nice network speed Excellent for high-quality interview.
+            {t('excellent_network')}
           </Text>
         </View>
       );
@@ -472,7 +471,7 @@ const DeviceSetup = ({ navigation }) => {
                       style={{ color: theme.greenLight }}
                     />
                     <Text style={{ color: theme.green }}>
-                      Running speed test, please wait...
+                      {t('speed_test_loading')}
                     </Text>
                   </View>
                 ) : null}
@@ -734,7 +733,7 @@ const DeviceSetup = ({ navigation }) => {
                   fontSize: 16,
                 }}
               >
-                Retry
+                {t('retry')}
               </Text>
             </Pressable>
           )}
@@ -820,10 +819,10 @@ const DeviceSetup = ({ navigation }) => {
                       }}
                     >
                       {isRunning
-                        ? 'Running'
+                        ? t('running')
                         : isCompleted
-                        ? 'Passed'
-                        : 'Pending'}
+                        ? t('passed')
+                        : t('pending')}
                     </Text>
                   </View>
                 </View>
@@ -843,7 +842,7 @@ const DeviceSetup = ({ navigation }) => {
                 setShowModel(true);
                 // navigation.navigate('BeforeYouBegin');
               }}
-              title="Continue"
+              title={t('continue')}
             />
           )}
       </View>
@@ -898,7 +897,7 @@ const DeviceSetup = ({ navigation }) => {
                   fontFamily: FONTS.bold,
                 }}
               >
-                Ready to Start?
+                {t('ready_to_start')}
               </Text>
               <Text
                 style={{
@@ -910,8 +909,7 @@ const DeviceSetup = ({ navigation }) => {
                   fontSize: 14,
                 }}
               >
-                You can practice before starting your interview, or begin the
-                interview directly.
+                {t('interview_start_description')}
               </Text>
             </View>
             <View style={{ gap: 15, marginBottom: 10 }}>
@@ -920,7 +918,7 @@ const DeviceSetup = ({ navigation }) => {
                   setShowModel(false);
                   navigation.navigate('QuesOne');
                 }}
-                title="Start Practice"
+                title={t('start_practice')}
                 buttonStyle={{
                   backgroundColor: theme.n400,
                   // color: 'black',
@@ -934,7 +932,7 @@ const DeviceSetup = ({ navigation }) => {
                   setShowModel(false);
                   navigation.navigate('BeforeYouBegin');
                 }}
-                title="Begin Interview"
+                title={t('begin_interview')}
               />
             </View>
           </View>

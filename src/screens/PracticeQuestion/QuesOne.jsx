@@ -120,7 +120,7 @@ const QuestionScreen = ({ navigation, QuesNum }) => {
           <SelectedTabHeader
             icon={<VideoCameraIcon size={18} color={theme.green} />}
             tab1={t('videoQuestion')}
-            tab2={t('videoResponse')}
+            tab2={t('video_response')}
           />
 
           {/* questions and two info boxes */}
@@ -133,18 +133,12 @@ const QuestionScreen = ({ navigation, QuesNum }) => {
             checkIcon={<CheckIcon size={17} color={theme.white} />}
           /> */}
 
-          <Text style={styles.questionText}>
-            Tell us about yourself and why you're interested in this position at
-            this Company
-          </Text>
+          <Text style={styles.questionText}>{t('self_intro_question')}</Text>
 
           {/* Speaking / Tip Information */}
           <View style={styles.tipContainer}>
             <LightBulbIcon size={17} color={theme.yellow} />
-            <Text style={styles.tipText}>
-              Find a well-lit spot and sit facing the light. Make sure your face
-              is clearly visible on camera.
-            </Text>
+            <Text style={styles.tipText}>{t('camera_instruction')}</Text>
           </View>
 
           {/* Practice Information */}
@@ -154,12 +148,9 @@ const QuestionScreen = ({ navigation, QuesNum }) => {
             </View>
 
             <View style={styles.infoContent}>
-              <Text style={styles.infoHeading}>
-                Just practicing? You're in a safe space.
-              </Text>
+              <Text style={styles.infoHeading}>{t('practice_safe_title')}</Text>
               <Text style={styles.infoText}>
-                This is just a practice question to check your audio and video.
-                Your response won't be sent to the employer.
+                {t('practice_safe_description')}
               </Text>
             </View>
           </View>
@@ -189,7 +180,7 @@ const QuestionScreen = ({ navigation, QuesNum }) => {
                   activeOpacity={0.8}
                 >
                   <View style={styles.stopIcon} />
-                  <Text style={styles.stopButtonText}>Stop</Text>
+                  <Text style={styles.stopButtonText}>{t('stop')}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -229,8 +220,9 @@ const QuestionScreen = ({ navigation, QuesNum }) => {
 
         {/* Bottom Buttons */}
         <PracticeBottomButtons
-          title={t('skipPractice')}
+          title={t('skip_practice')}
           title2={t('nextQuestion')}
+          onPress={() => navigation.navigate('QuesTwo')}
         />
       </View>
     </SafeAreaView>

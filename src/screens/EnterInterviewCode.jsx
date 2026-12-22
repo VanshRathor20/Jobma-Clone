@@ -1,6 +1,14 @@
 import React, { useState, useMemo } from 'react';
 
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  ScrollView,
+  KeyboardAvoidingView,
+} from 'react-native';
 
 import {
   ChevronLeftIcon,
@@ -28,7 +36,10 @@ const EnterInterviewCode = ({ navigation }) => {
   const styles = useMemo(() => createStyles(theme), [darkMode]);
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
       {/* Header */}
       <View style={styles.header}>
         <Pressable
@@ -37,7 +48,7 @@ const EnterInterviewCode = ({ navigation }) => {
         >
           <ChevronLeftIcon size={22} color={theme.n800} />
         </Pressable>
-        <AppText style={styles.headersTitle}>Token</AppText>
+        <AppText style={styles.headersTitle}>{t('token')}</AppText>
       </View>
 
       <View style={styles.divider} />
@@ -101,7 +112,7 @@ const EnterInterviewCode = ({ navigation }) => {
         disabled={code.trim().length < 6}
         onPress={() => navigation.navigate('WelcomePage2')}
       />
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -165,16 +176,6 @@ const createStyles = theme =>
       marginTop: 16,
       marginBottom: 18,
     },
-
-    // iconInner: {
-    //   width: 60,
-    //   height: 60,
-    //   borderRadius: 50,
-    //   backgroundColor: theme.white,
-    //   alignItems: 'center',
-    //   justifyContent: 'center',
-    //   elevation: 5,
-    // },
 
     // Text
     title: {

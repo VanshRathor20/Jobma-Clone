@@ -26,6 +26,17 @@ const BottomContainer = ({ onPress, title, disabled }) => {
 
 const createStyles = theme =>
   StyleSheet.create({
+    bottomContainer: {
+      position: 'absolute', // Fixes the container relative to the screen
+      bottom: 0, // Pins it to the very bottom
+      left: 0, // Stretches from left edge
+      right: 0, // Stretches to right edge
+      paddingHorizontal: 16,
+      paddingTop: 15,
+      paddingBottom: 25, // Gives breathing room above the bottom bezel/home bar
+      backgroundColor: theme.n100, // Solid background so scrollable content doesn't bleed through
+      zIndex: 10, // Ensures it stays above other elements
+    },
     button: {
       backgroundColor: theme.green,
       borderRadius: 12,

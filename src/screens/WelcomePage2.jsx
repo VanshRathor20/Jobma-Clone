@@ -35,7 +35,7 @@ const Welcome2 = ({ navigation }) => {
             style={styles.logo}
             resizeMode="contain"
           />
-          <Text style={styles.logoText}>Jobma</Text>
+          <Text style={styles.logoText}>{t('jobma')}</Text>
         </View>
 
         {/* language dropdown */}

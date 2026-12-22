@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 
 import Button from '../components/Button';
 import { UserIcon } from 'react-native-heroicons/outline';
@@ -19,7 +19,7 @@ const WelcomePage = ({ navigation }) => {
   const styles = useMemo(() => createStyles(theme), [darkMode]);
 
   return (
-    <View style={styles.Megacontainer}>
+    <ScrollView style={styles.Megacontainer}>
       <View style={styles.container}>
         <View style={styles.logoCircle}>
           <Image
@@ -60,32 +60,10 @@ const WelcomePage = ({ navigation }) => {
           </AppText>
         </View>
 
-        {/* <View style={styles.pagination}>
-          <View style={styles.activeDot} />
-          <View style={styles.inactiveDot} />
-        </View> */}
-
-        {/* <View style={styles.welcomeSection}>
-          <AppText style={styles.welcomeTitle}>
-            {t('welcomeTitle')}{' '}
-            <AppText style={styles.jobmaAppText}>{t('jobma')}</AppText>
-          </AppText>
-
-          <AppText style={styles.welcomeSubtitle}>
-            {t('welcomeSubtitle')}
-            <AppText style={styles.boldAppText}>
-              {t('easier')} {'\n'}
-            </AppText>
-            <AppText style={styles.boldAppText}>{t('faster')}</AppText>
-          </AppText>
-        </View> */}
-
         <View style={styles.readyForInterviewAppText}>
-          <AppText style={styles.heading}>Ready for Your Interview?</AppText>
-          <AppText style={styles.para}>
-            Complete your video interview with
-          </AppText>
-          <AppText style={styles.subpara}>ease.</AppText>
+          <AppText style={styles.heading}>{t('title')}</AppText>
+          <AppText style={styles.para}>{t('description_line1')}</AppText>
+          <AppText style={styles.subpara}>{t('description_line2')}</AppText>
         </View>
 
         <View style={styles.bottomButton}>
@@ -93,21 +71,11 @@ const WelcomePage = ({ navigation }) => {
             onPress={() => navigation.navigate('EnterInterviewCode')}
             title={t('getStarted')}
           />
-
-          {/* <AppText style={styles.inviteAppText}>
-            {t('inviteLink')}
-            <AppText
-              style={styles.inviteLink}
-              onPress={() => navigation.navigate('EnterInterviewCode')}
-            >
-              {t('enterCode') + '→'}
-            </AppText>
-          </AppText> */}
         </View>
 
         <View style={styles.decorativeCircle2} />
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

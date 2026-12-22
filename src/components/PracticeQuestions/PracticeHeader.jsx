@@ -26,7 +26,7 @@ const PracticeHeader = ({ QuesNum, completion }) => {
       <View style={styles.header}>
         <View style={styles.practiceBadge}>
           <View style={styles.dot} />
-          <Text style={styles.practiceText}>{t('Practice')}</Text>
+          <Text style={styles.practiceText}>{t('practice')}</Text>
         </View>
 
         <Text style={styles.questionText}>Q. {QuesNum}/8</Text>
