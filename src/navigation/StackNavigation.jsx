@@ -9,6 +9,10 @@ import BeforeYouBegin from '../screens/BeforeYouBegin';
 import EnterInterviewCode from '../screens/EnterInterviewCode';
 import QuesOne from '../screens/PracticeQuestion/QuesOne';
 import SkipPractice from '../screens/SkipPractice';
+import QuesTwo from '../screens/PracticeQuestion/QuesTwo';
+import QuesThree from '../screens/PracticeQuestion/QuesThree';
+import QuesFour from '../screens/PracticeQuestion/QuesFour';
+import QuesFive from '../screens/PracticeQuestion/QuesFive';
 
 const Stack = createNativeStackNavigator();
 
@@ -43,6 +47,10 @@ const StackNavigation = () => {
       <Stack.Screen name="EnterInterviewCode" component={EnterInterviewCode} />
       <Stack.Screen name="QuesOne" component={QuesOne} />
       <Stack.Screen name="SkipPractice" component={SkipPractice} />
+      <Stack.Screen name="QuesTwo" component={QuesTwo} />
+      <Stack.Screen name="QuesThree" component={QuesThree} />
+      <Stack.Screen name="QuesFour" component={QuesFour} />
+      <Stack.Screen name="QuesFive" component={QuesFive} />
     </Stack.Navigator>
   );
 };
