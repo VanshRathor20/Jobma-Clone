@@ -203,5 +203,20 @@
   "title": "Quick Check",
   "question": "Effective teamwork requires open communication and a willingness to listen to different perspectives.",
   "option_true": "True",
-  "option_false": "False"
+  "option_false": "False",
+  "communication": "Communication",
+  "tap_to_choose_a_match": "Tap to choose a match",
+  "teamwork": "Teamwork",
+  "management": "Management",
+  "c": "C",
+  "t": "T",
+  "matching": "Matching",
+  "pair_up": "Pair up",
+  "matching_instruction": "Tap an option and select its matching pair from the dropdown.",
+  "matched_count": "0/3 matched",
+  "match_for": "Match for:",
+  "communication_description": "Ability to listen actively and convey information clearly",
+  "teamwork_description": "Working effectively with others towards a common goal",
+  "management_description": "Prioritizing tasks and meeting deadlines efficiently",
+  "match_soft_skills": "Match these soft skills with their definitions."
 }

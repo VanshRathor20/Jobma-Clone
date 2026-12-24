@@ -112,13 +112,13 @@ const createStyles = theme =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: theme.n200,
       marginTop: 30,
     },
 
     header: {
       height: 55,
-      backgroundColor: theme.card,
+      backgroundColor: theme.n300,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -144,7 +144,7 @@ const createStyles = theme =>
     },
 
     card: {
-      backgroundColor: theme.card,
+      backgroundColor: theme.n300,
       borderRadius: 12,
       borderWidth: 1,
       borderColor: theme.border,

@@ -65,7 +65,7 @@ const QuesFour = ({ navigation }) => {
           value={answer}
           onChangeText={setAnswer}
           placeholder={t('type_your_answer_here')}
-          placeholderTextColor={theme.n400}
+          placeholderTextColor={theme.n500}
           textAlignVertical="top"
           multiline
           maxLength={2000}
@@ -176,7 +176,7 @@ const createStyles = (theme, darkMode) =>
       // borderColor: darkMode ? '#454A52' : '#E6E6E6',
       borderColor: theme.green,
       borderRadius: 14,
-      backgroundColor: darkMode ? '#24272D' : '#FFFFFF',
+      backgroundColor: darkMode ? theme.n300 : theme.white,
       padding: 15,
       fontSize: 14,
       color: theme.n800,

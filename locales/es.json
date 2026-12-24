@@ -211,5 +211,20 @@
   "title": "Comprobación rápida",
   "question": "El trabajo en equipo eficaz requiere una comunicación abierta y la disposición para escuchar diferentes perspectivas.",
   "option_true": "Verdadero",
-  "option_false": "Falso"
+  "option_false": "Falso",
+  "communication": "Comunicación",
+  "tap_to_choose_a_match": "Toca para elegir una opción",
+  "teamwork": "Trabajo en equipo",
+  "management": "Gestión",
+  "c": "C",
+  "t": "T",
+  "matching": "Emparejamiento",
+  "pair_up": "Formar parejas",
+  "matching_instruction": "Toca una opción y selecciona su pareja correspondiente en el menú desplegable.",
+  "matched_count": "0/3 emparejados",
+  "match_for": "Encuentra la correspondencia para:",
+  "communication_description": "Capacidad para escuchar activamente y transmitir información con claridad",
+  "teamwork_description": "Trabajar eficazmente con otras personas para alcanzar un objetivo común",
+  "management_description": "Priorizar tareas y cumplir los plazos de manera eficiente",
+  "match_soft_skills": "Relaciona estas habilidades blandas con sus definiciones."
 }

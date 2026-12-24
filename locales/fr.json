@@ -212,5 +212,20 @@
   "title": "Vérification rapide",
   "question": "Un travail d'équipe efficace nécessite une communication ouverte et la volonté d'écouter différents points de vue.",
   "option_true": "Vrai",
-  "option_false": "Faux"
+  "option_false": "Faux",
+  "communication": "Communication",
+  "tap_to_choose_a_match": "Appuyez pour choisir une correspondance",
+  "teamwork": "Travail d'équipe",
+  "management": "Gestion",
+  "c": "C",
+  "t": "T",
+  "matching": "Association",
+  "pair_up": "Former des paires",
+  "matching_instruction": "Appuyez sur une option et sélectionnez son élément correspondant dans la liste déroulante.",
+  "matched_count": "0/3 associés",
+  "match_for": "Trouvez la correspondance pour :",
+  "communication_description": "Capacité à écouter activement et à transmettre des informations clairement",
+  "teamwork_description": "Travailler efficacement avec les autres pour atteindre un objectif commun",
+  "management_description": "Hiérarchiser les tâches et respecter efficacement les délais",
+  "match_soft_skills": "Associez ces compétences comportementales à leurs définitions."
 }
