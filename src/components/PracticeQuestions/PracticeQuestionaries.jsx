@@ -17,8 +17,6 @@ const PracticeQuestionaries = ({
 
   const { darkMode } = useTheme();
 
-  //   const { startTimer, setTime, remainingTime, clearTime } = useTimer();
-
   const theme = darkMode ? DarkColors : Colors;
 
   const styles = useMemo(

@@ -75,7 +75,7 @@ const QuesSix = ({ navigation }) => {
             onPress={() => toggleOption('true')}
             activeOpacity={0.7}
             style={{
-              backgroundColor: theme.n200,
+              backgroundColor: theme.n300,
               height: 200,
               borderRadius: 14,
               width: 180,
@@ -89,7 +89,7 @@ const QuesSix = ({ navigation }) => {
             <View
               style={{
                 // backgroundColor: theme.n200,
-                backgroundColor: select === 'true' ? theme.green : theme.n300,
+                backgroundColor: select === 'true' ? theme.green : theme.n400,
                 borderRadius: '50%',
                 padding: 17,
                 marginBottom: 10,
@@ -117,7 +117,7 @@ const QuesSix = ({ navigation }) => {
             onPress={() => toggleOption('false')}
             activeOpacity={0.7}
             style={{
-              backgroundColor: theme.n200,
+              backgroundColor: theme.n300,
               height: 200,
               borderRadius: 14,
               width: 180,
@@ -130,7 +130,7 @@ const QuesSix = ({ navigation }) => {
           >
             <View
               style={{
-                backgroundColor: select === 'false' ? theme.green : theme.n300,
+                backgroundColor: select === 'false' ? theme.green : theme.n400,
                 borderRadius: '50%',
                 padding: 17,
                 marginBottom: 10,

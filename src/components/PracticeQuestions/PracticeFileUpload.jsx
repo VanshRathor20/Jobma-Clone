@@ -31,12 +31,12 @@ const FileUpload = ({}) => {
         styles.answerInput,
         {
           borderColor: theme.n300,
-          backgroundColor: darkMode ? '#24272D' : '#FFFFFF',
+          backgroundColor: darkMode ? theme.n300 : '#FFFFFF',
         },
       ]}
     >
       <View style={styles.uploadIconContainer}>
-        <ArrowUpTrayIcon size={22} color={theme.n500} />
+        <ArrowUpTrayIcon size={22} color={theme.n900} />
       </View>
 
       <Text style={[styles.uploadText, { color: theme.n800 }]}>
@@ -63,7 +63,7 @@ const createStyle = (theme, darkMode) =>
       width: 78,
       height: 78,
       borderRadius: 25,
-      backgroundColor: '#F5F5F5',
+      backgroundColor: theme.n400,
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: 22,

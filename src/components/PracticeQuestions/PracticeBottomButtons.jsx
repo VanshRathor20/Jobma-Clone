@@ -50,7 +50,7 @@ const createStyles = (theme, darkMode) =>
       paddingTop: 11,
       paddingBottom: 12,
       gap: 11,
-      backgroundColor: theme.n100,
+      backgroundColor: theme.n200,
       borderTopWidth: 1,
       borderTopColor: theme.n300,
     },
